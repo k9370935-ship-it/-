@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10172b">
+<title>Кирилл лада — официальный сайт</title>
+<style>
+:root{--bg:#0b1020;--panel:#141d35;--panel2:#1b2948;--text:#f4f7ff;--muted:#aab6d3;--accent:#42d6ff;--accent2:#8c72ff;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#24366b 0,transparent 32%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.84);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:900;letter-spacing:.3px;font-size:1.15rem}.brand span{color:var(--accent)}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:.93rem;color:var(--muted)}nav a:hover{color:var(--accent)}
+.hero{padding:82px 0 65px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}.eyebrow{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:.78rem}
+h1{font-size:clamp(2.5rem,6vw,4.8rem);line-height:1.05;margin:12px 0 18px;letter-spacing:-2px}.gradient{background:linear-gradient(90deg,var(--accent),#a997ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:1.12rem;max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);padding:11px 18px;border-radius:13px;font-weight:750;cursor:pointer;background:var(--panel);color:var(--text);transition:.2s}
+.btn.primary{background:linear-gradient(100deg,#18bde9,#7765f6);border:0;color:#071225}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.hero-art{min-height:280px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(66,214,255,.18),rgba(140,114,255,.15)),var(--panel);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 25px 70px rgba(0,0,0,.25)}
+.orb{width:190px;height:190px;border-radius:50%;background:linear-gradient(135deg,#42d6ff,#8068ff 70%);display:grid;place-items:center;font-size:4.5rem;font-weight:1000;color:#10172b;box-shadow:0 0 75px rgba(66,214,255,.35);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(5deg)}}
+section{padding:44px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:22px}h2{font-size:clamp(1.7rem,4vw,2.4rem);margin:0} .sub{color:var(--muted);margin:5px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:21px;transition:.2s}.card:hover{transform:translateY(-4px);border-color:rgba(66,214,255,.45)}
+.icon{font-size:2rem;margin-bottom:10px}.card h3{margin:0 0 7px;font-size:1.15rem}.card p{color:var(--muted);margin:0 0 14px;font-size:.95rem}.tag{display:inline-block;color:#a9efff;background:rgba(66,214,255,.1);border:1px solid rgba(66,214,255,.2);padding:4px 9px;border-radius:999px;font-size:.75rem;font-weight:700}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:18px}.feature-box{border-radius:22px;padding:25px;background:linear-gradient(135deg,rgba(66,214,255,.13),rgba(140,114,255,.13));border:1px solid var(--line)}
+.feature-box p{color:var(--muted)}.updates{display:grid;gap:12px}.update{display:flex;gap:15px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:15px}.dot{width:10px;height:10px;flex:0 0 10px;margin-top:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+footer{margin-top:35px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.9rem}.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#eafaff;color:#081426;padding:11px 17px;border-radius:12px;font-weight:750;transition:.25s;box-shadow:0 10px 30px #0005}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:55px}.hero-art{min-height:220px}.orb{width:145px;height:145px;font-size:3.5rem}.grid{grid-template-columns:1fr 1fr}.feature{grid-template-columns:1fr}.nav{padding:12px 0;align-items:flex-start;flex-direction:column}nav{gap:12px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}h1{letter-spacing:-1px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home">КИРИЛЛ <span>ЛАДА</span></a>
+    <nav aria-label="Главная навигация">
+      <a href="#about">О сайте</a><a href="#projects">Проекты</a><a href="#games">Игры</a><a href="#news">Новости</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap hero" id="home">
+    <div>
+      <div class="eyebrow">Творчество • игры • разработки</div>
+      <h1>Добро пожаловать<br>в мир <span class="gradient">Кирилл лада!</span></h1>
+      <p class="lead">Личный сайт автора: здесь собраны игровые проекты, эксперименты, идеи и новости. Заглядывай — впереди много интересного!</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">Смотреть проекты ↘</a>
+        <a class="btn" href="#news">Последние новости</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-label="Логотип Кирилл лада"><div class="orb">КЛ</div></div>
+  </div>
+
+  <section id="about"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">Кто мы?</div><h2>О сайте</h2><p class="sub">Творческая площадка Кирилл лада</p></div></div>
+    <div class="feature">
+      <div class="feature-box"><div class="icon">🚀</div><h3>Создаю и пробую новое</h3><p>Разрабатываю небольшие игры, карты, уровни и приложения. Люблю экспериментировать с HTML и игровыми механиками.</p></div>
+      <div class="feature-box"><div class="icon">🌐</div><h3>Всё в одном месте</h3><p>Сайт будет постепенно пополняться: добавятся новые проекты, описания, скриншоты и ссылки на публикации.</p></div>
+    </div>
+  </div></section>
+
+  <section id="projects"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">Мои разработки</div><h2>Проекты</h2><p class="sub">Идеи, которые превращаются в игры и приложения</p></div></div>
+    <div class="grid">
+      <article class="card"><div class="icon">🏙️</div><h3>Block City</h3><p>Городской игровой проект с исследованием мира и собственными возможностями.</p><span class="tag">Игра</span></article>
+      <article class="card"><div class="icon">🐿️</div><h3>Бобровские войны</h3><p>Приключенческая игра с выживанием, строительством и развитием своей территории.</p><span class="tag">В разработке</span></article>
+      <article class="card"><div class="icon">🌾</div><h3>Симулятор деревни</h3><p>Идея игры о деревенской жизни, повседневных делах и исследовании окрестностей.</p><span class="tag">Концепция</span></article>
+      <article class="card"><div class="icon">🛒</div><h3>Kirilllada Supermarket 3D</h3><p>Симулятор магазина с товарами, покупателями и развитием супермаркета.</p><span class="tag">HTML-проект</span></article>
+      <article class="card"><div class="icon">🚆</div><h3>Железнодорожные карты</h3><p>Minecraft-проекты с поездами, станциями, депо и транспортной атмосферой.</p><span class="tag">Minecraft</span></article>
+      <article class="card"><div class="icon">🔷</div><h3>Geometry Dash уровни</h3><p>Авторские уровни, эксперименты с эффектами и необычные идеи оформления.</p><span class="tag">Уровни</span></article>
+    </div>
+  </div></section>
+
+  <section id="games"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">Игровая зона</div><h2>Kirium Games</h2><p class="sub">Будущий уголок с небольшими браузерными играми</p></div></div>
+    <div class="feature">
+      <div class="feature-box"><div class="icon">🎮</div><h3>Играй прямо в браузере</h3><p>В дальнейшем здесь можно разместить HTML-игры, которые запускаются без установки.</p><button class="btn primary" onclick="notify('Игровой раздел скоро пополнится!')">Открыть игровой раздел</button></div>
+      <div class="feature-box"><div class="icon">🧩</div><h3>Новые идеи</h3><p>Мини-игры, небольшие симуляторы и эксперименты с JavaScript — пространство для творчества.</p><span class="tag">Скоро</span></div>
+    </div>
+  </div></section>
+
+  <section id="news"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">Что нового?</div><h2>Новости и планы</h2><p class="sub">Дорожная карта сайта</p></div></div>
+    <div class="updates">
+      <div class="update"><span class="dot"></span><div><strong>Запуск личного сайта</strong><div class="sub">Первая версия сайта Кирилл лада.</div></div></div>
+      <div class="update"><span class="dot"></span><div><strong>HTML-игры и приложения</strong><div class="sub">Планируется отдельный каталог браузерных проектов.</div></div></div>
+      <div class="update"><span class="dot"></span><div><strong>Боты и новые разработки</strong><div class="sub">В будущем здесь появятся новости о новых инструментах и проектах.</div></div></div>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap footer-row"><span>© <span id="year"></span> Кирилл лада</span><span>Сделано с 💙 и HTML</span><a href="#home">Наверх ↑</a></div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+let toastTimer;
+function notify(message){
+  const toast=document.getElementById('toast');
+  toast.textContent=message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove('show'),2600);
+}
+</script>
+</body>
+</html>
