@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -26,6 +27,23 @@ section{padding:44px 0}.section-head{display:flex;align-items:end;justify-conten
 .feature-box p{color:var(--muted)}.updates{display:grid;gap:12px}.update{display:flex;gap:15px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:15px}.dot{width:10px;height:10px;flex:0 0 10px;margin-top:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
 footer{margin-top:35px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.9rem}.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 #toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#eafaff;color:#081426;padding:11px 17px;border-radius:12px;font-weight:750;transition:.25s;box-shadow:0 10px 30px #0005}#toast.show{opacity:1;transform:translate(-50%,0)}
+
+.game-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.game-card .game-row{display:flex;gap:7px;flex-wrap:wrap;width:100%;align-items:center}
+.game-card input{min-width:0;width:105px;background:#0b1020;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}
+.game-note{display:block;color:var(--muted);min-height:24px}
+.game-stat{font-size:1.15rem;font-weight:800;color:var(--accent)}
+.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(38px,1fr));gap:6px;width:100%;max-width:250px}
+.memory-tile{min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font-size:1.35rem;cursor:pointer}
+.memory-tile:disabled{cursor:default;opacity:1;background:rgba(66,214,255,.16);border-color:rgba(66,214,255,.45)}
+
+
+.records-table{width:100%;border-collapse:collapse;min-width:520px;text-align:left}
+.records-table th,.records-table td{padding:12px 14px;border-bottom:1px solid var(--line)}
+.records-table th{color:var(--accent);font-size:.88rem}
+.records-table td{color:var(--muted)}
+.records-table tr:last-child td{border-bottom:0}
+
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:55px}.hero-art{min-height:220px}.orb{width:145px;height:145px;font-size:3.5rem}.grid{grid-template-columns:1fr 1fr}.feature{grid-template-columns:1fr}.nav{padding:12px 0;align-items:flex-start;flex-direction:column}nav{gap:12px}}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}h1{letter-spacing:-1px}}
 </style>
@@ -35,7 +53,7 @@ footer{margin-top:35px;border-top:1px solid var(--line);padding:28px 0 40px;colo
   <div class="wrap nav">
     <a class="brand" href="#home">КИРИЛЛ <span>ЛАДА</span></a>
     <nav aria-label="Главная навигация">
-      <a href="#about">О сайте</a><a href="#projects">Проекты</a><a href="#games">Игры</a><a href="#news">Новости</a>
+      <a href="#about">О сайте</a><a href="#projects">Проекты</a><a href="#games">Игры</a><a href="#mini-games">Мини-игры</a><a href="#leaderboard">Рекорды</a><a href="#news">Новости</a>
     </nav>
   </div>
 </header>
@@ -81,6 +99,70 @@ footer{margin-top:35px;border-top:1px solid var(--line);padding:28px 0 40px;colo
     </div>
   </div></section>
 
+
+  <section id="mini-games"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">Играй прямо здесь</div><h2>5 мини-игр</h2><p class="sub">Небольшие развлечения, которые работают прямо в браузере.</p></div></div>
+    <div class="grid">
+      <article class="card game-card">
+        <div class="icon">👆</div><h3>1. Кликер</h3><p>Нажимай на кнопку и набирай очки за 10 секунд.</p>
+        <div class="game-stat" id="click-score">Очки: 0</div>
+        <button class="btn primary" id="click-button" onclick="clickTap()">Нажми меня!</button>
+        <button class="btn" onclick="startClicker()">Начать заново</button>
+        <small class="game-note" id="click-time">Нажми «Начать заново»</small>
+      </article>
+      <article class="card game-card">
+        <div class="icon">🔢</div><h3>2. Угадай число</h3><p>Я загадал число от 1 до 20. Попробуй найти его!</p>
+        <div class="game-row"><input id="guess-input" type="number" min="1" max="20" placeholder="Твоё число"><button class="btn primary" onclick="guessNumber()">Проверить</button></div>
+        <small class="game-note" id="guess-message">Введи число от 1 до 20.</small>
+        <button class="btn" onclick="newGuess()">Новое число</button>
+      </article>
+      <article class="card game-card">
+        <div class="icon">⚡</div><h3>3. Проверка реакции</h3><p>Дождись зелёного сигнала и нажми кнопку как можно быстрее.</p>
+        <button class="btn primary" id="reaction-button" onclick="reactionAction()">Начать</button>
+        <small class="game-note" id="reaction-message">Проверь свою реакцию!</small>
+      </article>
+      <article class="card game-card">
+        <div class="icon">✊</div><h3>4. Камень, ножницы, бумага</h3><p>Сыграй против компьютера.</p>
+        <div class="game-row">
+          <button class="btn" onclick="playRps('Камень')">✊</button>
+          <button class="btn" onclick="playRps('Ножницы')">✌️</button>
+          <button class="btn" onclick="playRps('Бумага')">✋</button>
+        </div>
+        <small class="game-note" id="rps-message">Выбери свой ход.</small>
+      </article>
+      <article class="card game-card">
+        <div class="icon">🧠</div><h3>5. Найди пару</h3><p>Открой карточки и найди все одинаковые пары.</p>
+        <div class="memory-grid" id="memory-grid"></div>
+        <small class="game-note" id="memory-message">Нашёл пар: 0 из 4.</small>
+        <button class="btn" onclick="startMemory()">Перемешать</button>
+      </article>
+    </div>
+  </div></section>
+
+
+  <section id="leaderboard"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">Твои достижения</div><h2>🏆 Таблица рекордов</h2><p class="sub">Лучшие результаты мини-игр на этом устройстве.</p></div></div>
+    <div class="feature">
+      <div class="feature-box">
+        <h3>Добавить имя игрока</h3>
+        <p>Укажи имя — оно будет использоваться для новых рекордов.</p>
+        <div class="game-row"><input id="record-player" maxlength="20" placeholder="Твоё имя" aria-label="Имя игрока"><button class="btn primary" onclick="savePlayerName()">Сохранить</button></div>
+        <small class="game-note" id="player-message">Имя сохраняется только в этом браузере.</small>
+      </div>
+      <div class="feature-box">
+        <h3>Как работает рейтинг?</h3>
+        <p>Результаты сохраняются в браузере с помощью localStorage. Они не отправляются на сервер и не видны другим посетителям сайта.</p>
+        <button class="btn" onclick="clearRecords()">Очистить мои рекорды</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;overflow-x:auto">
+      <table class="records-table">
+        <thead><tr><th>Игра</th><th>Игрок</th><th>Результат</th><th>Дата</th></tr></thead>
+        <tbody id="records-body"><tr><td colspan="4">Пока рекордов нет. Сыграй в мини-игру!</td></tr></tbody>
+      </table>
+    </div>
+  </div></section>
+
   <section id="news"><div class="wrap">
     <div class="section-head"><div><div class="eyebrow">Что нового?</div><h2>Новости и планы</h2><p class="sub">Дорожная карта сайта</p></div></div>
     <div class="updates">
@@ -102,6 +184,134 @@ function notify(message){
   clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>toast.classList.remove('show'),2600);
 }
+
+// Мини-игра 1: кликер
+let clickScore=0, clickSeconds=10, clickInterval=null, clickActive=false;
+function startClicker(){
+  clearInterval(clickInterval);clickScore=0;clickSeconds=10;clickActive=true;
+  document.getElementById('click-score').textContent='Очки: 0';
+  document.getElementById('click-time').textContent='Осталось: 10 сек.';
+  document.getElementById('click-button').disabled=false;
+  clickInterval=setInterval(()=>{
+    clickSeconds--;
+    document.getElementById('click-time').textContent='Осталось: '+clickSeconds+' сек.';
+    if(clickSeconds<=0){clearInterval(clickInterval);clickActive=false;document.getElementById('click-button').disabled=true;document.getElementById('click-time').textContent='Время вышло! Результат: '+clickScore;addRecord('Кликер',clickScore);}
+  },1000);
+}
+function clickTap(){if(!clickActive)return;clickScore++;document.getElementById('click-score').textContent='Очки: '+clickScore;}
+
+// Мини-игра 2: угадай число
+let secretNumber=Math.floor(Math.random()*20)+1;
+function newGuess(){secretNumber=Math.floor(Math.random()*20)+1;document.getElementById('guess-input').value='';document.getElementById('guess-message').textContent='Новое число загадано!';}
+function guessNumber(){
+  const field=document.getElementById('guess-input'),value=Number(field.value),msg=document.getElementById('guess-message');
+  if(!Number.isInteger(value)||value<1||value>20){msg.textContent='Введи целое число от 1 до 20.';return;}
+  if(value===secretNumber){msg.textContent='🎉 Верно! Ты угадал!';addRecord('Угадай число',1);}
+  else if(value<secretNumber){msg.textContent='Моё число больше. Попробуй ещё!';}
+  else{msg.textContent='Моё число меньше. Попробуй ещё!';}
+}
+
+// Мини-игра 3: реакция
+let reactionState='idle',reactionTimer=null,reactionStart=0;
+function reactionAction(){
+  const btn=document.getElementById('reaction-button'),msg=document.getElementById('reaction-message');
+  if(reactionState==='idle'){
+    reactionState='waiting';btn.textContent='Жди зелёный сигнал…';btn.style.background='#9a6b24';msg.textContent='Не нажимай раньше времени!';
+    reactionTimer=setTimeout(()=>{reactionState='go';reactionStart=performance.now();btn.textContent='ЖМИ СЕЙЧАС!';btn.style.background='#198754';msg.textContent='Сейчас!';},1200+Math.random()*2800);
+  }else if(reactionState==='waiting'){
+    clearTimeout(reactionTimer);reactionState='idle';btn.textContent='Начать';btn.style.background='';msg.textContent='Слишком рано! Попробуй ещё раз.';
+  }else{
+    const elapsed=Math.round(performance.now()-reactionStart);reactionState='idle';btn.textContent='Ещё раз';btn.style.background='';msg.textContent='Твоя реакция: '+elapsed+' мс.';addRecord('Реакция',Math.max(1,10000-elapsed));
+  }
+}
+
+// Мини-игра 4: камень, ножницы, бумага
+function playRps(player){
+  const choices=['Камень','Ножницы','Бумага'],computer=choices[Math.floor(Math.random()*3)];
+  let result=player===computer?'Ничья!':((player==='Камень'&&computer==='Ножницы')||(player==='Ножницы'&&computer==='Бумага')||(player==='Бумага'&&computer==='Камень'))?'Ты выиграл!':'Компьютер выиграл!';
+  document.getElementById('rps-message').textContent='Ты: '+player+' • Компьютер: '+computer+'. '+result;if(result==='Ты выиграл!')addRecord('Камень, ножницы, бумага',1);
+}
+
+// Мини-игра 5: найди пары
+let memoryValues=[],memoryOpen=[],memoryFound=0,memoryBusy=false;
+function startMemory(){
+  const symbols=['🚂','🌳','🐱','⭐'];memoryValues=[...symbols,...symbols].sort(()=>Math.random()-.5);
+  memoryOpen=[];memoryFound=0;memoryBusy=false;
+  document.getElementById('memory-message').textContent='Нашёл пар: 0 из 4.';
+  drawMemory();
+}
+function drawMemory(){
+  const grid=document.getElementById('memory-grid');grid.innerHTML='';
+  memoryValues.forEach((value,index)=>{
+    const button=document.createElement('button');button.className='memory-tile';
+    const isOpen=memoryOpen.includes(index)||memoryValues[index]===null;
+    button.textContent=isOpen?value:'?';button.disabled=isOpen||memoryBusy;
+    button.setAttribute('aria-label',isOpen?value:'Закрытая карточка');
+    button.onclick=()=>flipMemory(index);grid.appendChild(button);
+  });
+}
+function flipMemory(index){
+  if(memoryBusy||memoryOpen.includes(index)||memoryValues[index]===null)return;
+  memoryOpen.push(index);drawMemory();
+  if(memoryOpen.length===2){
+    const [a,b]=memoryOpen;
+    if(memoryValues[a]===memoryValues[b]){
+      memoryValues[a]=null;memoryValues[b]=null;memoryOpen=[];memoryFound++;
+      document.getElementById('memory-message').textContent=memoryFound===4?'🎉 Все пары найдены!':'Нашёл пар: '+memoryFound+' из 4.';if(memoryFound===4)addRecord('Найди пару',4);
+      drawMemory();
+    }else{
+      memoryBusy=true;
+      setTimeout(()=>{memoryOpen=[];memoryBusy=false;drawMemory();},850);
+    }
+  }
+}
+startMemory();
+
+
+// Таблица рекордов: хранится локально в браузере, без сервера.
+const RECORDS_KEY='kirillLadaRecordsV1';
+const PLAYER_KEY='kirillLadaPlayerV1';
+function getRecords(){
+  try{return JSON.parse(localStorage.getItem(RECORDS_KEY)||'[]')}catch(e){return []}
+}
+function savePlayerName(){
+  const field=document.getElementById('record-player');
+  const name=(field.value||'').trim().slice(0,20);
+  if(!name){document.getElementById('player-message').textContent='Сначала введи имя.';return;}
+  localStorage.setItem(PLAYER_KEY,name);
+  document.getElementById('player-message').textContent='Имя сохранено: '+name;
+}
+function currentPlayer(){return localStorage.getItem(PLAYER_KEY)||'Игрок'}
+function addRecord(game,score){
+  const records=getRecords();
+  records.push({game,player:currentPlayer(),score:Number(score),date:new Date().toLocaleDateString('ru-RU')});
+  records.sort((a,b)=>b.score-a.score);
+  localStorage.setItem(RECORDS_KEY,JSON.stringify(records.slice(0,30)));
+  renderRecords();
+}
+function renderRecords(){
+  const body=document.getElementById('records-body');
+  if(!body)return;
+  const records=getRecords();
+  body.innerHTML='';
+  if(!records.length){const row=body.insertRow();const cell=row.insertCell();cell.colSpan=4;cell.textContent='Пока рекордов нет. Сыграй в мини-игру!';return;}
+  records.forEach(record=>{
+    const row=body.insertRow();
+    [record.game,record.player,String(record.score),record.date].forEach(value=>{
+      const cell=row.insertCell();cell.textContent=value;
+    });
+  });
+}
+function clearRecords(){
+  if(!confirm('Удалить все рекорды, сохранённые в этом браузере?'))return;
+  localStorage.removeItem(RECORDS_KEY);renderRecords();
+}
+(function initLeaderboard(){
+  const field=document.getElementById('record-player');
+  if(field)field.value=localStorage.getItem(PLAYER_KEY)||'';
+  renderRecords();
+})();
+
 </script>
 </body>
 </html>
